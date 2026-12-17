@@ -1,6 +1,6 @@
 <template>
     <div class="outCabecera" ref="drag" v-on:scroll="handleScroll">
-        <div class="fecha">{{ fechaScroll | DDMesYYYY }}</div>
+        <div class="fecha">{{ DDMesYYYY(fechaScroll) }}</div>
         <ul class="cabecera">
             <BotonFecha v-for="boton in getBotones" v-bind:key="boton.fecha.getTime()"
                 :literal="boton.literal"
@@ -28,6 +28,7 @@ import {draggable} from '../../mixins/draggable'
 export default {
     name: 'CabeceraParrilla',
     mixins: [draggable],
+    emits: ['setFecha'],
     props: {
         fechaSeleccionada: {
             type: Date,
@@ -58,13 +59,6 @@ export default {
         BotonFecha,
         SelectorFecha
     },
-    filters: {
-        DDMesYYYY(fecha) {
-            const mes = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciciembre']
-            //const fechaH = Fecha.humana(fecha)
-            return fecha.getDate() + ' ' + mes[fecha.getMonth()] + ' ' + fecha.getFullYear()
-        }
-    },
     computed: {
         getBotones() {
             //const totalLiterales = Math.min(this.diffFechaMinMax() + 1, 9)
@@ -85,6 +79,11 @@ export default {
         }
     },
     methods: {
+        DDMesYYYY(fecha) {
+            const mes = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciciembre']
+            //const fechaH = Fecha.humana(fecha)
+            return fecha.getDate() + ' ' + mes[fecha.getMonth()] + ' ' + fecha.getFullYear()
+        },
         diffFechaMinMax() {
             return Math.round(Math.abs((this.fechaMinBotones.getTime() - this.fechaMaxBotones.getTime())/(24*60*60*1000)))
         },

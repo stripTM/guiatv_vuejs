@@ -29,7 +29,7 @@ export const draggable = {
             this.$refs.drag.addEventListener('mousemove', this.handleMouseMove)
         }
     },
-    destroyed() {
+    unmounted() {
         if (this.$refs.drag) {
             if ('ontouchstart' in window) {
                 this.$refs.drag.removeEventListener('touchstart', this.handleMouseDown)

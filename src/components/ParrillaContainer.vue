@@ -33,7 +33,7 @@
 //import FranjaHorario from '../ws/FranjaHorarioDo.js'
 //import FranjaHorario from '../ws/ParrillaDoFake.js'
 // Safari de iPad no implementa el intersection-observer
-require('intersection-observer')
+import 'intersection-observer'
 import CabeceraParrilla from './cabecera/CabeceraParrilla'
 import Timeline from './timeline/Timeline'
 import MarcadorParrilla from './MarcadorParrilla'

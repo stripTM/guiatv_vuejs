@@ -2,9 +2,9 @@
     <li class="extraFecha">
         <label for="guiaCabeceraFecha" v-on:click="cancelClick"><img src="/css/i/guiaparrilla/ico-calendar.png" alt="Seleccionar fecha"/></label>
         <input id="guiaCabeceraFecha" type="date"
-            v-bind:value="value | toInput"
-            v-bind:min="min | toInput"
-            v-bind:max="max | toInput"
+            v-bind:value="toInput(value)"
+            v-bind:min="toInput(min)"
+            v-bind:max="toInput(max)"
             v-on:change="handleChange"
             v-on:click="cancelClick"/>
     </li>
@@ -14,6 +14,7 @@
 import Fecha from '../../lib/Fecha.js'
 export default {
     name: 'SelectorFecha',
+    emits: ['selectFecha'],
     props: {
         value: {
             type: Date,
@@ -37,13 +38,11 @@ export default {
             seleccionada: ''
         }
     },
-    filters: {
+    methods: {
         toInput(fecha) {
             //return fecha.toISOString().split('T')[0]
             return Fecha.humana(fecha).toISOString().split('T')[0]
-        }
-    },
-    methods: {
+        },
         handleChange(e) {
             const nuevaFecha = new Date(e.target.value + 'T12:00:00')
             // Verificar que la nueva fecha cae entre los límites y no es una fecha inválida

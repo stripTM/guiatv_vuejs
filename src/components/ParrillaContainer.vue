@@ -44,6 +44,7 @@ import {draggable} from '../mixins/draggable'
 export default {
     name: 'ParrillaContainer',
     mixins: [draggable],
+    emits: ['cargarMas', 'setFecha'],
     components: {
         CabeceraParrilla,
         Timeline,
@@ -79,7 +80,7 @@ export default {
 
         this.moverAAnchor()
     },
-    destroyed() {
+    unmounted() {
         if(this.observer) {
             this.observer.disconnect()
         }

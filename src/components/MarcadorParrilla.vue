@@ -17,7 +17,7 @@ export default {
   mounted() {
     this.startTimer()
   },
-  destroyed() {
+  unmounted() {
     this.stopTimer()
   },
   methods: {

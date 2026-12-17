@@ -1,5 +1,5 @@
 <template>
-  <div id="app-parrilla" :class="getStyle">
+  <div :class="getStyle">
     <!--
     <h1>Guía programación</h1>
     <section id="desarrollo">

@@ -7,6 +7,7 @@
 <script>
 export default {
     name: 'BotonFecha',
+    emits: ['offSetLeft', 'selectFecha'],
     props: {
         literal: {
             type: String,

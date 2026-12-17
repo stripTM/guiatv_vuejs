@@ -8,7 +8,7 @@
 <script>
 import TimelineItem from './TimelineItem'
 export default {
-  name: "Timeline",
+  name: "TimelineParrilla",
   props: {
     fechaInicio: {
         type: Date,

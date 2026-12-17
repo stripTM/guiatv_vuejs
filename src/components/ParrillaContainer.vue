@@ -12,7 +12,7 @@
 
         <div class="out" ref="drag" v-on:scroll="handleScroll">
             <div class="in" :style="getStyleWidth">
-                <Timeline :fechaInicio="this.conf.fechaInicio" :fechaFin="this.conf.fechaFin" :ancho="this.conf.ancho"/>
+                <TimelineParrilla :fechaInicio="this.conf.fechaInicio" :fechaFin="this.conf.fechaFin" :ancho="this.conf.ancho"/>
                 <MarcadorParrilla :conf="conf" />
                 <ul class="logos">
                     <li v-for="parrillaCanal in parrilla" :key="parrillaCanal.DATOS_CADENA.CODIGO" class="logo">
@@ -30,12 +30,11 @@
     </section>
 </template>
 <script>
-//import FranjaHorario from '../ws/FranjaHorarioDo.js'
 //import FranjaHorario from '../ws/ParrillaDoFake.js'
 // Safari de iPad no implementa el intersection-observer
 import 'intersection-observer'
 import CabeceraParrilla from './cabecera/CabeceraParrilla'
-import Timeline from './timeline/Timeline'
+import TimelineParrilla from './timeline/TimelineParrilla'
 import MarcadorParrilla from './MarcadorParrilla'
 import CanalMicro from './CanalMicro'
 import ParrillaCanal from './ParrillaCanal'
@@ -47,7 +46,7 @@ export default {
     emits: ['cargarMas', 'setFecha'],
     components: {
         CabeceraParrilla,
-        Timeline,
+        TimelineParrilla,
         MarcadorParrilla,
         CanalMicro,
         ParrillaCanal
